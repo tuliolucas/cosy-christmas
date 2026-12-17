@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosy Christmas Get Together</title>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Cosy Christmas Get Together">
+<meta property="og:description" content="Saturday 19 December, 18:00. Tell us what you're bringing, and don't forget your Secret Santa gift!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tuliolucas.github.io/cosy-christmas/">
+<meta property="og:image" content="https://tuliolucas.github.io/cosy-christmas/preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="theme-color" content="#143626">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Playball&family=Vollkorn:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--pine:#143626;--deep:#0c2619;--moss:#1f4a35;--cream:#fdf4e1;--gold:#ecca86;--berry:#b8232b;--ink:#173324;--soft:#4c6154;--line:#cbb98f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pine);color:var(--cream);font:17px/1.5 Hind,system-ui,sans-serif;overflow-x:hidden;font-variant-numeric:lining-nums}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h2{font:400 clamp(36px,5vw,50px)/1.05 Playball,cursive;color:var(--gold)}
+h3{font:700 23px/1.2 Vollkorn,serif}h3,.big,#says,output,.card b{font-variant-numeric:lining-nums!important}
+a{color:var(--gold)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.dark :focus-visible,.dark:focus-visible{outline-color:var(--gold)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.top{max-width:1240px;margin:auto;display:grid}
+.art{display:block;width:100%;aspect-ratio:864/734;object-fit:cover;-webkit-mask:linear-gradient(#000 86%,transparent);mask:linear-gradient(#000 86%,transparent)}
+.side{padding:0 16px;margin:14px 0 40px}
+.facts{display:grid;gap:4px;padding:26px 16px 0;text-align:center}
+.facts strong{font:700 clamp(19px,5.4vw,22px)/1.25 Vollkorn,serif;font-variant-numeric:lining-nums;color:var(--gold)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px}
+.links[hidden]{display:none}#place{white-space:pre-line}.links a{padding:10px 0}
+
+/* the cream ticket from the flyer, notched corners and a double rule */
+.ticket{--n:18px;background:var(--line);color:var(--ink);padding:2px;max-width:620px;margin:auto}
+.ticket,.ticket form{-webkit-mask:radial-gradient(circle var(--n) at 0 0,#0000 98%,#000) 0 0/51% 51% no-repeat,radial-gradient(circle var(--n) at 100% 0,#0000 98%,#000) 100% 0/51% 51% no-repeat,radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000) 0 100%/51% 51% no-repeat,radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000) 100% 100%/51% 51% no-repeat;mask:radial-gradient(circle var(--n) at 0 0,#0000 98%,#000) 0 0/51% 51% no-repeat,radial-gradient(circle var(--n) at 100% 0,#0000 98%,#000) 100% 0/51% 51% no-repeat,radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000) 0 100%/51% 51% no-repeat,radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000) 100% 100%/51% 51% no-repeat}
+form{background:var(--cream);padding:26px clamp(18px,4vw,34px) 24px;display:grid;gap:16px}
+form h3{font-size:clamp(26px,4vw,32px);text-align:center}
+label.f{display:grid;gap:4px;font-weight:600}
+input[type=text]{width:100%;min-height:48px;padding:8px 14px;font-weight:400;background:#fff;border:1.5px solid var(--line);border-radius:8px}
+input::placeholder{color:#75806f}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0 0 4px}
+.kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kinds label,.tags label{position:relative;display:grid;place-items:center;cursor:pointer;border:1.5px solid var(--line);background:#fff}
+.kinds label{min-height:50px;border-radius:8px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags label{min-height:44px;padding:0 15px;border-radius:22px;font-size:16px}
+.kinds input,.tags input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+label:has(>input:checked){background:var(--moss);border-color:var(--moss);color:var(--cream)}
+:is(.kinds,.tags) label:has(>input:focus-visible){outline:3px solid var(--berry);outline-offset:2px}
+.step{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}
+.step div{display:flex;align-items:center;gap:6px}
+.step div,.step button{flex:none}.step button{width:44px;border:1.5px solid var(--line);border-radius:50%;background:#fff;font-size:22px;line-height:1}
+.step output{width:34px;text-align:center;font:700 23px Vollkorn,serif}
+.go{border:0;border-radius:8px;min-height:54px;background:var(--berry);color:#fff;font-weight:600;font-size:19px}
+.go:hover{background:#9c1a22}.go:disabled{opacity:.6;cursor:wait}
+#cancel,#del{border:0;background:none;text-decoration:underline}
+#del{color:#a3161e}#msg{text-align:center;font-weight:500}#msg:empty{display:none}#msg.bad{color:#a3161e}
+
+section{padding:clamp(44px,6vw,76px) max(16px,calc((100vw - 1208px)/2))}
+#table{background:var(--deep)}
+.lead{font-size:19px;margin-top:8px;max-width:60ch}
+.cane{display:flex;height:30px;margin:22px 0 6px;border-radius:15px;overflow:hidden;background:var(--moss)}
+.cane i{transition:width .5s}
+.cane i:first-child{background:var(--gold)}
+.cane i:last-child{background:repeating-linear-gradient(115deg,#fff 0 13px,var(--berry) 13px 26px)}
+.ends{display:flex;justify-content:space-between;font-weight:600}
+.cols{display:grid;gap:34px;margin-top:34px}
+.cols h3{color:var(--gold);display:flex;justify-content:space-between;border-bottom:1px solid var(--gold);padding-bottom:8px}
+.cols ul{display:grid;gap:10px;margin-top:14px}
+/* folded place cards */
+.card{background:linear-gradient(#e9dcbd 0 9px,var(--cream) 9px);color:var(--ink);border-radius:4px;padding:20px 16px 12px;box-shadow:0 5px 0 #06170e}
+.card b{display:block;font:700 20px/1.25 Vollkorn,serif;overflow-wrap:anywhere}
+.card span{color:var(--soft);overflow-wrap:anywhere}
+.card em{display:block;font-style:normal;font-size:15px;font-weight:600;color:#8f1c23;margin-top:2px}
+.card div{display:flex;gap:18px}.card button{border:0;background:none;padding:0;text-decoration:underline;font-weight:600}
+#guests{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 26px}
+#guests button{width:100%;min-height:54px;display:flex;align-items:center;gap:14px;border:0;border-bottom:1px solid #3c6650;background:none;padding:8px 0;font-weight:600;font-size:18px;text-align:left}
+#guests button:hover{background:var(--pine)}#guests i{flex:none;min-width:46px;font:700 23px/1 Vollkorn,serif;font-variant-numeric:lining-nums;color:var(--gold)}#guests span{overflow-wrap:anywhere}#guests small{margin-left:auto;flex:none;font-size:15px;font-weight:400;color:#d5dfcf}.gap{margin-top:60px}
+.card.new{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.8) rotate(-3deg)}60%{transform:scale(1.04) rotate(1deg)}}
+.none{border:1.5px dashed #5d8470;border-radius:4px;padding:18px 16px;color:#d5dfcf}
+
+#santa{background:var(--berry);color:#fff;border-radius:10px;margin:0 auto 18px;max-width:620px;padding:16px 20px;display:grid;grid-template-columns:clamp(104px,30vw,136px) 1fr;gap:18px;align-items:center;text-align:left}
+#santa svg{width:100%;display:block;overflow:visible}
+#gift{border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}#gift:focus-visible{outline-color:#fff}
+#says{grid-column:1/-1;position:relative;background:var(--cream);color:var(--ink);border-radius:12px;padding:11px 16px;font:700 19px/1.3 Vollkorn,serif}
+#says::before{content:"";position:absolute;left:42px;top:-11px;border:solid transparent;border-width:0 10px 12px;border-bottom-color:var(--cream)}
+.lid{transform:translateY(-34px) rotate(-5deg);transform-origin:40px 110px;animation:peek 5s infinite}
+#gift svg{animation:rattle 5s infinite;transform-origin:50% 90%}
+.look{animation:look 5s infinite}.eyes{transform-origin:150px 88px;animation:blink 5s infinite}
+@keyframes peek{0%,34%,96%,100%{transform:none}42%,90%{transform:translateY(-34px) rotate(-5deg)}}
+@keyframes rattle{0%,18%,34%,100%{transform:none}21%,27%{transform:rotate(-5deg)}24%,30%{transform:rotate(5deg)}}
+@keyframes look{0%,48%{transform:translateX(-6px)}54%,66%{transform:translateX(7px)}72%,100%{transform:none}}
+@keyframes blink{0%,76%,82%,100%{transform:none}79%{transform:scaleY(.1)}}
+#gift.poke{animation:poke .45s}@keyframes poke{30%{transform:translateY(-14px) rotate(-7deg) scale(1.08)}65%{transform:rotate(6deg) scale(.96)}}
+#santa h2{color:#fff;font-size:36px}
+#santa .big{font:700 20px/1.25 Vollkorn,serif;margin:5px 0 3px}
+.pack{display:grid;gap:0 44px;margin-top:20px}
+.pack label{display:flex;gap:14px;align-items:center;min-height:62px;padding:10px 0;border-bottom:1px solid #3c6650;cursor:pointer;background:none!important;color:inherit!important}
+.pack input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--gold)}
+.pack input:checked+span{text-decoration:line-through;opacity:.7}
+footer{background:var(--deep);text-align:center;padding:40px 16px 52px}
+footer p:first-child{font:400 34px/1.1 Playball,cursive;color:var(--gold);margin-bottom:8px}
+.flake{position:fixed;top:-20px;border-radius:50%;background:#fff;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--x),105vh)}}
+@media(min-width:700px){.cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 26px}.pack{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.cols{grid-template-columns:repeat(4,minmax(0,1fr))}.top{grid-template-columns:1.12fr 1fr;align-items:start;padding:20px 0 40px}.side{margin:24px 0 0;padding:0 16px 0 0}.facts{padding-top:6px}.art{-webkit-mask:linear-gradient(#000 86%,transparent),linear-gradient(90deg,transparent,#000 9% 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 86%,transparent) intersect,linear-gradient(90deg,transparent,#000 9% 91%,transparent)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="top">
+ <div>
+  <h1 class="sr">Cosy Christmas Get Together</h1>
+  <img class="art" alt="You're invited to a Cosy Christmas Get Together: Túlio and Edyta in Santa hats, framed by holly, fairy lights and orange slices" src="art.webp" width="864" height="734">
+  <div class="facts dark">
+   <strong>Saturday 19 December, from 18:00</strong>
+   <p id="place">Finding the address…</p>
+   <p id="count"></p>
+   <p class="links" id="links" hidden><a id="map" target="_blank" rel="noopener">Open in Maps</a><a id="cal" target="_blank" rel="noopener">Add to Google Calendar</a></p>
+  </div>
+ </div>
+ <div class="side"><aside id="santa"><button type="button" id="gift" aria-label="Poke the present"><svg viewBox="0 -22 300 270" aria-hidden="true">
+  <ellipse cx="150" cy="232" rx="128" ry="12" fill="#8d161d"/><path d="M46 62h208v50H46z" fill="#0c2619"/>
+  <g class="eyes"><circle cx="112" cy="88" r="22" fill="#fff"/><circle cx="188" cy="88" r="22" fill="#fff"/><g class="look"><circle cx="112" cy="88" r="11" fill="#173324"/><circle cx="188" cy="88" r="11" fill="#173324"/></g></g>
+  <path d="M40 100h220v130H40z" fill="#fdf4e1"/><path d="M190 100h70v130h-70z" fill="#ecdcb8"/><path d="M130 100h40v130h-40z" fill="#1f4a35"/><path d="M157 100h13v130h-13z" fill="#143626"/>
+  <g transform="rotate(12 222 160)"><path d="M188 138h66l16 22-16 22h-66z" fill="#ecca86"/><circle cx="257" cy="160" r="4" fill="#b8232b"/><text x="194" y="167" font-family="Vollkorn,serif" font-weight="700" font-size="21" fill="#173324">≤ €10</text></g>
+  <g class="lid"><path d="M28 72h244v38H28z" fill="#fffaf0"/><path d="M190 72h82v38h-82z" fill="#f1e3c3"/><path d="M130 72h40v38h-40z" fill="#1f4a35"/><path d="M157 72h13v38h-13z" fill="#143626"/>
+  <path d="M150 70C120 10 60 4 58 38c-2 28 52 34 92 32z" fill="#2a6147"/><path d="M150 70c30-60 90-66 92-32 2 28-52 34-92 32z" fill="#1f4a35"/>
+  <path d="M146 66C122 34 84 24 80 40c-2 14 34 24 66 26zM154 66c24-32 62-42 66-26 2 14-34 24-66 26z" fill="#0c2619"/><rect x="134" y="50" width="32" height="28" rx="9" fill="#ecca86"/></g>
+ </svg></button><div>
+   <h2>Secret Santa</h2><p class="big">One gift per person, up to €10</p>
+   <p>Coming as two? Bring two gifts.</p></div>
+   <p id="says" role="status">Psst. Have you bought me yet? (Poke me.)</p></aside><div class="ticket"><form id="form" autocomplete="off">
+  <h3 id="ftitle">What are you bringing?</h3>
+  <label class="f" for="name">Name<input id="name" type="text" maxlength="40" required placeholder="You, or a guest you are adding"></label>
+  <label class="f" for="dish">Bringing (leave empty if undecided)<input id="dish" type="text" maxlength="80" placeholder="A favourite Christmas dish"></label>
+  <fieldset><legend>It is</legend><div class="kinds">
+   <label><input type="radio" name="kind" id="k1" value="savoury">Savoury</label>
+   <label><input type="radio" name="kind" id="k2" value="sweet">Sweet</label>
+   <label><input type="radio" name="kind" id="k3" value="drink">Drink</label>
+   <label><input type="radio" name="kind" id="k4" value="other">Something else</label></div></fieldset>
+  <fieldset><legend>Good to know (optional)</legend><div class="tags" id="tags"></div></fieldset>
+  <div class="step"><span id="pl">How many people?</span><div><button type="button" id="less" aria-label="One fewer">−</button><output id="people" aria-labelledby="pl">1</output><button type="button" id="more" aria-label="One more">+</button></div></div>
+  <button class="go" id="go">Add to the list</button>
+  <button type="button" id="cancel" hidden>Never mind, keep it as it was</button>
+  <button type="button" id="del" hidden>Remove this entry</button>
+  <p id="msg" role="status"></p>
+ </form></div></div>
+</header>
+
+<section id="table" class="dark">
+ <h2 id="head">Who's coming</h2>
+ <p class="lead" id="sum">Counting heads…</p>
+ <ol id="guests"></ol>
+ <h2 class="gap">On the table so far</h2>
+ <p class="lead" id="nudge">Setting the table…</p>
+ <div id="balance" hidden><div class="cane" aria-hidden="true"><i id="b1"></i><i id="b2"></i></div>
+ <div class="ends"><span id="n1"></span><span id="n2"></span></div></div>
+ <div class="cols">
+  <div><h3>Savoury</h3><ul id="savoury"></ul></div>
+  <div><h3>Sweet</h3><ul id="sweet"></ul></div>
+  <div><h3>Drinks</h3><ul><li class="card"><b>Mulled wine and beers</b><span>Túlio and Edyta</span></li></ul><ul id="drink"></ul></div>
+  <div><h3>Everything else</h3><ul id="other"></ul></div>
+ </div>
+</section>
+
+<section class="dark">
+ <h2>Before you leave home</h2>
+ <p class="lead">Tick things off as you pack. Only you see this list.</p>
+ <div class="pack" id="pack"></div>
+</section>
+<footer><p>Warm lights, festive tunes, good company</p><p>See you Saturday! Túlio and Edyta</p></footer>
+
+<script>{
+const $=i=>document.getElementById(i),TAGS=['vegetarian','vegan','gluten-free','has nuts'];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+// Live: a Google Apps Script that writes to a Google Sheet. Anywhere but the real site: a preview kept in this browser.
+const API='https://script.google.com/macros/s/AKfycbxFWkuCn1fWAVLzHbwmzSVooLjVt506EghEi6aM3PNXkOiG9nSidhDniStC-vuMpkvk/exec';
+const live=location.hostname.endsWith('github.io');
+async function call(fn,arg){
+  if(!live){let r=JSON.parse(store.get('xmas-demo')||'[]');
+    if(fn==='save'){if(arg.id)r=r.map(x=>x.id===arg.id?arg:x);else r.push({...arg,id:'d'+Date.now()+Math.random()})}
+    if(fn==='remove')r=r.filter(x=>x.id!==arg);
+    store.set('xmas-demo',JSON.stringify(r));return r}
+  let r;try{r=await(await fetch(API,{method:'POST',body:JSON.stringify({fn,arg})})).json()}
+  catch(e){throw new Error('We could not reach the list. Check your connection and try again.')}
+  if(r.place)place(r.place);
+  if(!r.ok)throw new Error(r.error);return r.items}
+// The address comes from the script, so it is not written in this public file.
+function place(t){if($('place').textContent===t)return;$('place').textContent=t;const q=encodeURIComponent(t.replace('\n',', '));
+  $('map').href='https://www.google.com/maps/search/?api=1&query='+q;
+  $('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cosy+Christmas+Get+Together&dates=20261219T180000/20261219T180000&ctz=Europe/Madrid&location='+q+'&details='+encodeURIComponent('Bring a Christmas dish to share and one Secret Santa gift per person (up to €10). '+location.href);
+  $('links').hidden=false}
+
+const TITLE=$('ftitle').textContent;let items=[],editing=null,people=1,busy=false,seen=null,version=0;
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
+$('tags').innerHTML=TAGS.map((t,i)=>`<label><input type="checkbox" id="t${i}" value="${t}">${t[0].toUpperCase()+t.slice(1)}</label>`).join('');
+const say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'bad':''};
+const setPeople=n=>{people=Math.min(8,Math.max(1,n));$('people').textContent=people};
+$('less').onclick=()=>setPeople(people-1);$('more').onclick=()=>setPeople(people+1);
+
+function card(x){
+  const li=el('li','card'+(seen&&!seen.has(x.id)?' new':''));
+  li.append(el('b','',x.dish),el('span','',x.name));
+  if(x.tags.length)li.append(el('em','',x.tags.join(', ')));
+  {const d=el('div'),e=el('button','','Edit'),r=el('button','','Remove');
+    e.setAttribute('aria-label','Edit '+x.dish);r.setAttribute('aria-label','Remove '+x.dish);
+    e.onclick=()=>edit(x);
+    r.onclick=()=>{if(r.dataset.sure)act('remove',x.id,'Taken off the table.');else{r.dataset.sure=1;r.textContent='Sure? Tap again'}};
+    d.append(e,r);li.append(d)}
+  return li}
+
+function draw(list){
+  items=list;const by=k=>items.filter(x=>x.kind===k),s=by('savoury').length,w=by('sweet').length;
+  for(const[k,t]of[['savoury','Nothing savoury yet. Be the hero.'],['sweet','No dessert yet. This is serious.'],['drink',''],['other','Ice, cups, a game, a playlist? Add it here.']]){
+    const g=by(k);$(k).replaceChildren(...(g.length?g.map(card):t?[el('li','none',t)]:[]))}
+  $('balance').hidden=!(s+w);$('b1').style.width=s/(s+w||1)*100+'%';$('b2').style.width=w/(s+w||1)*100+'%';
+  $('n1').textContent=s+' savoury';$('n2').textContent=w+' sweet';
+  $('nudge').textContent=!(s+w)?'Nothing yet! Go first and pick the good stuff.'
+    :s-w>1?'Savoury is winning. Someone please bring dessert!'
+    :w-s>1?'So much sugar! Something savoury would save us.'
+    :'Nicely balanced. Bring whatever you love.';
+  // one chip per name; the same name with two dishes counts once
+  const g=new Map();for(const x of items){const k=x.name.toLowerCase(),o=g.get(k);if(o){o.people=Math.max(o.people,x.people);if(x.dish)o.dish=1}else g.set(k,{...x,src:x})}
+  const heads=[...g.values()].reduce((a,x)=>a+x.people,0),tbd=[...g.values()].filter(x=>!x.dish).length;
+  $('sum').textContent=!heads?'Nobody on the list yet. Add yourself, or anyone you are bringing.':`${heads} ${heads>1?'guests':'guest'} on the list${tbd?`, ${tbd} still choosing what to bring`:''}. Tap a name to change it.`;
+  let n=0; // numbers count people, so the last one is the total
+  $('guests').replaceChildren(...[...g.values()].map(x=>{const li=el('li'),b=el('button'),from=n+1;n+=x.people;
+    b.append(el('i','',x.people>1?from+'–'+n:from),el('span','',x.name+(x.people>1?` +${x.people-1}`:'')));if(!x.dish)b.append(el('small','','undecided'));
+    b.onclick=()=>edit(x.src);li.append(b);return li}));
+  seen=new Set(items.map(x=>x.id))}
+
+function reset(){editing=null;$('form').reset();setPeople(1);$('ftitle').textContent=TITLE;$('go').textContent='Add to the list';$('cancel').hidden=$('del').hidden=true;delete $('del').dataset.sure;$('del').textContent='Remove this entry'}
+function edit(x){editing=x.id;$('name').value=x.name;$('dish').value=x.dish;setPeople(x.people);
+  document.querySelectorAll('[name=kind]').forEach(r=>r.checked=r.value===x.kind);
+  TAGS.forEach((t,i)=>$('t'+i).checked=x.tags.includes(t));
+  $('ftitle').textContent='Change of plans?';$('go').textContent='Save the change';$('cancel').hidden=$('del').hidden=false;delete $('del').dataset.sure;$('del').textContent='Remove this entry';say('');
+  $('form').scrollIntoView({block:'center'});$('dish').focus({preventScroll:true})}
+$('del').onclick=()=>{const d=$('del');if(d.dataset.sure)act('remove',editing,'Removed.');else{d.dataset.sure=1;d.textContent='Sure? Tap again to remove'}};
+$('cancel').onclick=()=>{reset();say('')};
+
+async function act(fn,arg,done){
+  if(busy)return false;busy=true;version++;$('go').disabled=true;say('One second…');
+  try{draw(await call(fn,arg));if(fn==='remove'&&arg===editing)reset();say(done);return true}
+  catch(e){say(e&&e.message?e.message.replace(/^(Error|Exception): /,''):'That did not save. Please try again.',true);return false}
+  finally{busy=false;$('go').disabled=false}}
+
+$('form').onsubmit=async e=>{e.preventDefault();
+  const x={name:$('name').value.trim(),dish:$('dish').value.trim(),people,kind:document.querySelector('[name=kind]:checked')?.value||'',tags:TAGS.filter((t,i)=>$('t'+i).checked)};
+  if(!x.name)return say('We need a name.',true);
+  if(x.dish&&!x.kind)return say('Is it savoury, sweet, a drink or something else?',true);
+  if(editing)x.id=editing;
+  const gifts=x.people>1?`${x.people} Secret Santa gifts`:'a Secret Santa gift';
+  if(await act('save',x,`${x.name} is on the list! Don't forget ${gifts}.`)){reset();snow()}};
+
+function snow(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  for(let i=0;i<45;i++){const f=el('i','flake'),z=4+Math.random()*9;
+    f.style.cssText=`left:${Math.random()*100}vw;width:${z}px;height:${z}px;--x:${Math.random()*120-60}px;animation-duration:${2.5+Math.random()*3}s;animation-delay:${Math.random()*.8}s`;
+    f.onanimationend=()=>f.remove();document.body.append(f)}}
+
+const LINES=['€10 max. Put the Rolex back.','No, your presence is not the present.','A half-burnt candle? I saw that.','Socks are fine. Ridiculous socks are better.','Regifting? I saw nothing. Santa saw everything.','"I left it at home" is not a gift.','Stop poking me and go shopping!'];let said=0;
+$('gift').onclick=()=>{$('says').textContent=LINES[said++%LINES.length];const b=$('gift');b.classList.remove('poke');void b.offsetWidth;b.classList.add('poke')};
+
+const PACK=['Your dish to share','One Secret Santa gift per person, up to €10','Your cosiest outfit (Christmas hats and costumes welcome)','Anything else you want to drink','Positive energy and a smile on your face'];
+let ticks=[];try{ticks=JSON.parse(store.get('xmas-pack')||'[]')}catch(e){}
+$('pack').innerHTML=PACK.map((t,i)=>`<label><input type="checkbox" id="p${i}"${ticks.includes(i)?' checked':''}><span>${t}</span></label>`).join('');
+$('pack').onchange=()=>store.set('xmas-pack',JSON.stringify(PACK.map((_,i)=>i).filter(i=>$('p'+i).checked)));
+
+const h=(new Date('2026-12-19T18:00:00+01:00')-Date.now())/36e5;
+$('count').textContent=h>36?`${Math.ceil(h/24)} days to go`:h>1?`${Math.round(h)} hours to go`:h>-6?"It's happening now!":'Thanks for coming!';
+
+async function refresh(){if(busy||document.hidden||document.querySelector('#table [data-sure]'))return;const v=version;
+  try{const r=await call('list');if(v===version&&!busy&&JSON.stringify(r)!==JSON.stringify(items)||!seen)draw(r)}
+  catch(e){if(!seen){$('nudge').textContent='The table did not load. Please refresh the page.';$('sum').textContent='';$('place').textContent='Ask Túlio or Edyta for the address.'}}}
+refresh();setInterval(refresh,30000);document.addEventListener('visibilitychange',refresh);
+}</script></body></html>
