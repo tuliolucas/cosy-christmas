@@ -226,7 +226,7 @@ function draw(list){
   $('balance').hidden=!(s+w);$('b1').style.width=s/(s+w||1)*100+'%';$('b2').style.width=w/(s+w||1)*100+'%';
   $('n1').textContent=s+' savoury';$('n2').textContent=w+' sweet';
   $('nudge').textContent=!(s+w)?'Nothing yet! Go first and pick the good stuff.'
-    :s-w>1?'Savoury is winning. Someone please bring dessert!'
+    :!w&&s>=4?"No dessert on the list yet. If you have a sweet tooth, now's your moment."
     :w-s>1?'So much sugar! Something savoury would save us.'
     :'Nicely balanced. Bring whatever you love.';
   // one chip per name; the same name with two dishes counts once
