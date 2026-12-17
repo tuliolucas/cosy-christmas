@@ -26,7 +26,7 @@ button{cursor:pointer;min-height:44px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 .top{max-width:1240px;margin:auto;display:grid}
-.art{display:block;width:100%;aspect-ratio:864/734;object-fit:cover;-webkit-mask:linear-gradient(#000 86%,transparent);mask:linear-gradient(#000 86%,transparent)}
+.art{display:block;width:100%;height:auto;aspect-ratio:864/734;object-fit:cover;-webkit-mask:linear-gradient(#000 86%,transparent);mask:linear-gradient(#000 86%,transparent)}
 .side{padding:0 16px;margin:14px 0 40px}
 .facts{display:grid;gap:4px;padding:26px 16px 0;text-align:center}
 .facts strong{font:700 clamp(19px,5.4vw,22px)/1.25 Vollkorn,serif;font-variant-numeric:lining-nums;color:var(--gold)}
@@ -50,8 +50,8 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0 0 4px}
 .kinds input,.tags input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
 label:has(>input:checked){background:var(--moss);border-color:var(--moss);color:var(--cream)}
 :is(.kinds,.tags) label:has(>input:focus-visible){outline:3px solid var(--berry);outline-offset:2px}
-.step{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}
-.step div{display:flex;align-items:center;gap:6px}
+.step{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.step+.step{margin-top:8px}.step>div{display:flex;align-items:center;gap:6px}
 .step div,.step button{flex:none}.step button{width:44px;border:1.5px solid var(--line);border-radius:50%;background:#fff;font-size:22px;line-height:1}
 .step output{width:34px;text-align:center;font:700 23px Vollkorn,serif}
 .go{border:0;border-radius:8px;min-height:54px;background:var(--berry);color:#fff;font-weight:600;font-size:19px}
@@ -142,7 +142,9 @@ footer p:first-child{font:400 34px/1.1 Playball,cursive;color:var(--gold);margin
    <label><input type="radio" name="kind" id="k3" value="drink">Drink</label>
    <label><input type="radio" name="kind" id="k4" value="other">Something else</label></div></fieldset>
   <fieldset><legend>Good to know (optional)</legend><div class="tags" id="tags"></div></fieldset>
-  <div class="step"><span id="pl">How many people?</span><div><button type="button" id="less" aria-label="One fewer">−</button><output id="people" aria-labelledby="pl">1</output><button type="button" id="more" aria-label="One more">+</button></div></div>
+  <fieldset><legend>How many of you?</legend>
+   <div class="step"><span id="pl">Grown-ups</span><div><button type="button" id="less" aria-label="One grown-up fewer">−</button><output id="people" aria-labelledby="pl">1</output><button type="button" id="more" aria-label="One more grown-up">+</button></div></div>
+   <div class="step"><span id="kl">Kids</span><div><button type="button" id="kless" aria-label="One kid fewer">−</button><output id="kids" aria-labelledby="kl">0</output><button type="button" id="kmore" aria-label="One more kid">+</button></div></div></fieldset>
   <button class="go" id="go">Add to the list</button>
   <button type="button" id="cancel" hidden>Never mind, keep it as it was</button>
   <button type="button" id="del" hidden>Remove this entry</button>
@@ -195,12 +197,13 @@ function place(t){if($('place').textContent===t)return;$('place').textContent=t;
   $('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cosy+Christmas+Get+Together&dates=20261219T180000/20261219T180000&ctz=Europe/Madrid&location='+q+'&details='+encodeURIComponent('Bring a Christmas dish to share and one Secret Santa gift per person (up to €10). '+location.href);
   $('links').hidden=false}
 
-const TITLE=$('ftitle').textContent;let items=[],editing=null,people=1,busy=false,seen=null,version=0;
+const TITLE=$('ftitle').textContent;let items=[],editing=null,people=1,kids=0,busy=false,seen=null,version=0;
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
 $('tags').innerHTML=TAGS.map((t,i)=>`<label><input type="checkbox" id="t${i}" value="${t}">${t[0].toUpperCase()+t.slice(1)}</label>`).join('');
 const say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'bad':''};
-const setPeople=n=>{people=Math.min(8,Math.max(1,n));$('people').textContent=people};
-$('less').onclick=()=>setPeople(people-1);$('more').onclick=()=>setPeople(people+1);
+const setPeople=(a,k)=>{kids=Math.min(8,Math.max(0,k));people=Math.min(8,Math.max(kids?0:1,a));$('people').textContent=people;$('kids').textContent=kids};
+$('less').onclick=()=>setPeople(people-1,kids);$('more').onclick=()=>setPeople(people+1,kids);
+$('kless').onclick=()=>setPeople(people,kids-1);$('kmore').onclick=()=>setPeople(people,kids+1);
 
 function card(x){
   const li=el('li','card'+(seen&&!seen.has(x.id)?' new':''));
@@ -224,17 +227,19 @@ function draw(list){
     :w-s>1?'So much sugar! Something savoury would save us.'
     :'Nicely balanced. Bring whatever you love.';
   // one chip per name; the same name with two dishes counts once
-  const g=new Map();for(const x of items){const k=x.name.toLowerCase(),o=g.get(k);if(o){o.people=Math.max(o.people,x.people);if(x.dish)o.dish=1}else g.set(k,{...x,src:x})}
-  const heads=[...g.values()].reduce((a,x)=>a+x.people,0),tbd=[...g.values()].filter(x=>!x.dish).length;
-  $('sum').textContent=!heads?'Nobody on the list yet. Add yourself, or anyone you are bringing.':`${heads} ${heads>1?'guests':'guest'} on the list${tbd?`, ${tbd} still choosing what to bring`:''}. Tap a name to change it.`;
+  const g=new Map();for(const x of items){const k=x.name.toLowerCase(),o=g.get(k);if(o){o.people=Math.max(o.people,x.people);o.kids=Math.max(o.kids,x.kids||0);if(x.dish)o.dish=1}else g.set(k,{...x,kids:x.kids||0,src:x})}
+  const all=[...g.values()],big=all.reduce((a,x)=>a+x.people,0),small=all.reduce((a,x)=>a+x.kids,0),tbd=all.filter(x=>!x.dish).length;
+  const some=(n,a,b)=>n+' '+(n===1?a:b);
+  $('sum').textContent=!all.length?'Nobody on the list yet. Add yourself, or anyone you are bringing.'
+    :`${some(big+small,'person','people')} on the list${small?`: ${some(big,'grown-up','grown-ups')} and ${some(small,'kid','kids')}`:''}. ${tbd?`${tbd} still choosing what to bring. `:''}Tap a name to change it.`;
   let n=0; // numbers count people, so the last one is the total
-  $('guests').replaceChildren(...[...g.values()].map(x=>{const li=el('li'),b=el('button'),from=n+1;n+=x.people;
-    b.append(el('i','',x.people>1?from+'–'+n:from),el('span','',x.name+(x.people>1?` +${x.people-1}`:'')));if(!x.dish)b.append(el('small','','undecided'));
+  $('guests').replaceChildren(...[...g.values()].map(x=>{const li=el('li'),b=el('button'),from=n+1,size=x.people+x.kids;n+=size;
+    b.append(el('i','',size>1?from+'–'+n:from),el('span','',x.name+(x.people>1?` +${x.people-1}`:'')+(x.kids&&x.people?` and ${some(x.kids,'kid','kids')}`:x.kids>1?` (${x.kids} kids)`:x.kids?' (kid)':'')));if(!x.dish)b.append(el('small','','undecided'));
     b.onclick=()=>edit(x.src);li.append(b);return li}));
   seen=new Set(items.map(x=>x.id))}
 
-function reset(){editing=null;$('form').reset();setPeople(1);$('ftitle').textContent=TITLE;$('go').textContent='Add to the list';$('cancel').hidden=$('del').hidden=true;delete $('del').dataset.sure;$('del').textContent='Remove this entry'}
-function edit(x){editing=x.id;$('name').value=x.name;$('dish').value=x.dish;setPeople(x.people);
+function reset(){editing=null;$('form').reset();setPeople(1,0);$('ftitle').textContent=TITLE;$('go').textContent='Add to the list';$('cancel').hidden=$('del').hidden=true;delete $('del').dataset.sure;$('del').textContent='Remove this entry'}
+function edit(x){editing=x.id;$('name').value=x.name;$('dish').value=x.dish;setPeople(x.people,x.kids||0);
   document.querySelectorAll('[name=kind]').forEach(r=>r.checked=r.value===x.kind);
   TAGS.forEach((t,i)=>$('t'+i).checked=x.tags.includes(t));
   $('ftitle').textContent='Change of plans?';$('go').textContent='Save the change';$('cancel').hidden=$('del').hidden=false;delete $('del').dataset.sure;$('del').textContent='Remove this entry';say('');
@@ -249,11 +254,11 @@ async function act(fn,arg,done){
   finally{busy=false;$('go').disabled=false}}
 
 $('form').onsubmit=async e=>{e.preventDefault();
-  const x={name:$('name').value.trim(),dish:$('dish').value.trim(),people,kind:document.querySelector('[name=kind]:checked')?.value||'',tags:TAGS.filter((t,i)=>$('t'+i).checked)};
+  const x={name:$('name').value.trim(),dish:$('dish').value.trim(),people,kids,kind:document.querySelector('[name=kind]:checked')?.value||'',tags:TAGS.filter((t,i)=>$('t'+i).checked)};
   if(!x.name)return say('We need a name.',true);
   if(x.dish&&!x.kind)return say('Is it savoury, sweet, a drink or something else?',true);
   if(editing)x.id=editing;
-  const gifts=x.people>1?`${x.people} Secret Santa gifts`:'a Secret Santa gift';
+  const gifts=x.people+x.kids>1?'the Secret Santa gifts, one per person':'a Secret Santa gift';
   if(await act('save',x,`${x.name} is on the list! Don't forget ${gifts}.`)){reset();snow()}};
 
 function snow(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
