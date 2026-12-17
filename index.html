@@ -133,8 +133,8 @@ footer p:first-child{font:400 34px/1.1 Playball,cursive;color:var(--gold);margin
   <path d="M150 70C120 10 60 4 58 38c-2 28 52 34 92 32z" fill="#2a6147"/><path d="M150 70c30-60 90-66 92-32 2 28-52 34-92 32z" fill="#1f4a35"/>
   <path d="M146 66C122 34 84 24 80 40c-2 14 34 24 66 26zM154 66c24-32 62-42 66-26 2 14-34 24-66 26z" fill="#0c2619"/><rect x="134" y="50" width="32" height="28" rx="9" fill="#ecca86"/></g>
  </svg></button><div>
-   <h2>Secret Santa</h2><p class="big">One gift per person, up to €10</p>
-   <p>Coming as two? Bring two gifts.</p></div>
+   <h2>Secret Santa</h2><p class="big">One gift per grown-up, up to €10</p>
+   <p>Grown-ups bring one each. The kids are in too, and their gifts are on Túlio and Edyta.</p></div>
    <p id="says" role="status">Psst. Have you bought me yet? (Poke me.)</p></aside><div class="ticket"><form id="form" autocomplete="off">
   <h3 id="ftitle">What are you bringing?</h3>
   <label class="f" for="name">Name<input id="name" type="text" maxlength="40" required placeholder="You, or a guest you are adding"></label>
@@ -197,7 +197,7 @@ async function call(fn,arg){
 // The address comes from the script, so it is not written in this public file.
 function place(t){if($('place').textContent===t)return;$('place').textContent=t;const q=encodeURIComponent(t.replace('\n',', '));
   $('map').href='https://www.google.com/maps/search/?api=1&query='+q;
-  $('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cosy+Christmas+Get+Together&dates=20261219T180000/20261219T180000&ctz=Europe/Madrid&location='+q+'&details='+encodeURIComponent('Bring a Christmas dish to share and one Secret Santa gift per person (up to €10). '+location.href);
+  $('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cosy+Christmas+Get+Together&dates=20261219T180000/20261219T180000&ctz=Europe/Madrid&location='+q+'&details='+encodeURIComponent('Bring a Christmas dish to share and one Secret Santa gift per grown-up (up to €10). '+location.href);
   $('links').hidden=false}
 
 const TITLE=$('ftitle').textContent;let items=[],editing=null,people=1,kids=0,busy=false,seen=null,version=0;
@@ -261,8 +261,8 @@ $('form').onsubmit=async e=>{e.preventDefault();
   if(!x.name)return say('We need a name.',true);
   if(x.dish&&!x.kind)return say('Is it savoury, sweet, a drink or something else?',true);
   if(editing)x.id=editing;
-  const gifts=x.people+x.kids>1?'the Secret Santa gifts, one per person':'a Secret Santa gift';
-  if(await act('save',x,`${x.name} is on the list! Don't forget ${gifts}.`)){reset();snow()}};
+  const gifts=x.people>1?`${x.people} Secret Santa gifts, one per grown-up`:x.people?'your Secret Santa gift':'';
+  if(await act('save',x,`${x.name} is on the list!`+(gifts?` Don't forget ${gifts}.`:' Kids\' gifts are on us.'))){reset();snow()}};
 
 function snow(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   for(let i=0;i<45;i++){const f=el('i','flake'),z=4+Math.random()*9;
@@ -272,7 +272,7 @@ function snow(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const LINES=['€10 max. Put the Rolex back.','No, your presence is not the present.','A half-burnt candle? I saw that.','Socks are fine. Ridiculous socks are better.','Regifting? I saw nothing. Santa saw everything.','"I left it at home" is not a gift.','Stop poking me and go shopping!'];let said=0;
 $('gift').onclick=()=>{$('says').textContent=LINES[said++%LINES.length];const b=$('gift');b.classList.remove('poke');void b.offsetWidth;b.classList.add('poke')};
 
-const PACK=['Your dish to share','One Secret Santa gift per person, up to €10','Your cosiest outfit (Christmas hats and costumes welcome)','Anything else you want to drink','Positive energy and a smile on your face'];
+const PACK=['Your dish to share','One Secret Santa gift per grown-up, up to €10','Your cosiest outfit (Christmas hats and costumes welcome)','Anything else you want to drink','Positive energy and a smile on your face'];
 let ticks=[];try{ticks=JSON.parse(store.get('xmas-pack')||'[]')}catch(e){}
 $('pack').innerHTML=PACK.map((t,i)=>`<label><input type="checkbox" id="p${i}"${ticks.includes(i)?' checked':''}><span>${t}</span></label>`).join('');
 $('pack').onchange=()=>store.set('xmas-pack',JSON.stringify(PACK.map((_,i)=>i).filter(i=>$('p'+i).checked)));
