@@ -75,6 +75,7 @@ section{padding:clamp(44px,6vw,76px) max(16px,calc((100vw - 1208px)/2))}
 /* folded place cards */
 .card{background:linear-gradient(#e9dcbd 0 9px,var(--cream) 9px);color:var(--ink);border-radius:4px;padding:20px 16px 12px;box-shadow:0 5px 0 #06170e}
 .card b{display:block;font:700 20px/1.25 Vollkorn,serif;overflow-wrap:anywhere}
+.cols>div{counter-reset:dish}.card{counter-increment:dish}.card b::before{content:counter(dish) ". ";color:#8f1c23}
 .card span{color:var(--soft);overflow-wrap:anywhere}
 .card em{display:block;font-style:normal;font-size:15px;font-weight:600;color:#8f1c23;margin-top:2px}
 .card div{display:flex;gap:18px}.card button{border:0;background:none;padding:0;text-decoration:underline;font-weight:600}
